@@ -142,13 +142,13 @@ html, body {
     display: none;
 }
 
-@media screen and (max-width: 519px) {
+@media screen and (max-width: 400px) {
     .hide-mobile {
         display: none !important;
     }
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 720px) {
     .show-desktop {
         display: -webkit-box;
         display: -webkit-flex;
