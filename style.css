@@ -1,0 +1,535 @@
+/* Reset & Base Styles (Legacy Browser Compatible) */
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Top Navigation Bar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background-color: #000000;
+    border-bottom: 1px solid #262626;
+    z-index: 100;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 0 4px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.nav-group {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.nav-center {
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+/* Square Monochrome Icon Buttons */
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    margin: 0 2px;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    cursor: pointer;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    outline: none;
+}
+
+.icon-btn:active {
+    background-color: #222222;
+}
+
+.icon-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    display: block;
+}
+
+.nav-readout {
+    font-size: 12px;
+    font-family: monospace;
+    color: #cccccc;
+    min-width: 28px;
+    text-align: center;
+    padding: 0 2px;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    background-color: #262626;
+    margin: 0 6px;
+}
+
+/* Responsive Visibility Rules */
+.hide-mobile {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.show-desktop {
+    display: none;
+}
+
+@media screen and (max-width: 519px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .show-desktop {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
+    }
+}
+
+/* Rolling State: Hide entire navbar except floating Play button */
+body.is-rolling .navbar {
+    background-color: transparent;
+    border-bottom: none;
+    pointer-events: none;
+}
+
+body.is-rolling .navbar .nav-group,
+body.is-rolling .navbar .icon-btn {
+    display: none !important;
+}
+
+body.is-rolling .navbar #group-left {
+    display: -webkit-box !important;
+    display: -webkit-flex !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+}
+
+body.is-rolling .navbar #btn-play {
+    display: -webkit-box !important;
+    display: -webkit-flex !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    pointer-events: auto;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+/* Main Teleprompter Viewport */
+.viewport {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background-color: #000000;
+}
+
+/* Transform Wrapper for Mirroring */
+.mirror-stage {
+    width: 100%;
+    min-height: 100%;
+    -webkit-transform-origin: center center;
+    -ms-transform-origin: center center;
+    transform-origin: center center;
+}
+
+.script-content {
+    width: 100%;
+    padding-top: 38vh;
+    padding-bottom: 62vh;
+    padding-left: 5%;
+    padding-right: 5%;
+    font-size: 56px;
+    line-height: 1.4;
+    letter-spacing: 0px;
+    text-align: left;
+    color: #ffffff;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Subtle Center Eye-Line Guide */
+.eyeline-guide {
+    position: fixed;
+    top: 38%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 10;
+    border-top: 1px dashed rgba(128, 128, 128, 0.25);
+}
+
+/* Countdown Overlay */
+.countdown-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    font-size: 120px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.countdown-overlay.visible {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+/* Full-Screen Modals (Edit & Settings) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #000000;
+    color: #ffffff;
+    z-index: 300;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+}
+
+.modal-overlay.visible {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.modal-header {
+    height: 44px;
+    min-height: 44px;
+    border-bottom: 1px solid #333333;
+    padding: 0 10px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    background-color: #000000;
+}
+
+.modal-title {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.modal-version {
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+.modal-actions {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.text-btn {
+    height: 32px;
+    padding: 0 12px;
+    margin-left: 6px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.text-btn.primary {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* Edit Modal Textarea */
+.edit-body {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 10px;
+}
+
+.script-textarea {
+    width: 100%;
+    height: 100%;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    resize: none;
+    outline: none;
+}
+
+/* Settings Modal Content */
+.settings-body {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 16px 32px 16px;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.setting-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #1f1f1f;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+}
+
+.setting-label {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.setting-sub {
+    font-size: 12px;
+    color: #888888;
+    margin-top: 2px;
+}
+
+.setting-control {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.stepper-val {
+    min-width: 48px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.seg-group {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.seg-btn {
+    height: 32px;
+    padding: 0 10px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #444444;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.seg-btn:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.seg-btn:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.seg-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    font-weight: bold;
+}
+
+.toggle-btn {
+    width: 54px;
+    height: 30px;
+    border-radius: 4px;
+    border: 1px solid #444444;
+    background-color: #000000;
+    color: #888888;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.toggle-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: 1px solid #666666;
+    margin-left: 6px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.color-input {
+    width: 34px;
+    height: 28px;
+    border: 1px solid #444444;
+    background: transparent;
+    margin-left: 8px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.reset-all-btn {
+    width: 100%;
+    height: 40px;
+    margin-top: 20px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #666666;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reset-all-btn:active {
+    background-color: #222222;
+}
